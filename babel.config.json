@@ -1,0 +1,15 @@
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "targets": {
+          "chrome": "103"
+        },
+        "modules": "auto"
+      }
+    ]
+  ],
+  "sourceType": "module",
+  "comments": false
+}

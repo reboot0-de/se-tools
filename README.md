@@ -1,5 +1,5 @@
 <img style="margin: auto; display: block; width: 100%; max-width: 600px;" src="https://reboot0-de.github.io/se-tools/images/logo_wide_purple.png" alt="StreamElements Logo" />
-<div style="text-align: center; font-size: 26px; font-weight: bold;">Reboot0s Widget Tools</div>
+<div style="text-align: center; font-size: 26px; font-weight: bold;">Reboot0's Widget Tools</div>
 <hr />
 <p style="text-align: center; font-style: italic;">Supercharge your custom widgets and focus on the fun parts.</p>
 <p style="text-align: center;"><a href="https://github.com/reboot0-de/se-tools">GitHub Repo</a> | <a href="https://reboot0-de.github.io/se-tools/">Documentation</a></p>
@@ -7,75 +7,117 @@
 <hr />
 
 ## Introduction
-Nobody likes to copy & paste the same boilerplate code over and over everytime they just want to test around with StreamElements custom widgets.
+Nobody likes to copy and paste the same boilerplate code over and over every time they want to experiment with StreamElements custom widgets.
 
 Or maybe you come from a more artistic background and feel overwhelmed by the required coding knowledge to start building widgets.
 
 That's where this library comes in handy. Just include it and let it do the heavy lifting, while you focus on the fun parts.
 
 ## Installation
-You can include this in your HTML-markup just like any other library.
+You can include the full bundle directly from jsDelivr in your HTML markup:
 
 ```html
-<script defer src="https://reboot0.de/hosted/js/se-tools.min.js"></script>
+<!-- Recommended: tracks all v2.x bug fixes without breaking on v3 -->
+<script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/se-tools.min.js"></script>
 ```
 
-Make sure to set the `defer` attribute on the script-tag or the script may not work properly.
+If you prefer pinning an exact release version, replace `@2` with the full tag (for example `@2.0.0`).
+
+You can also include individual standalone module builds from `dist/` if you only need specific functionality:
+
+```html
+<!-- Only import SE event-handling (without Twitch) -->
+<script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/Events.min.js"></script>
+```
+```html
+<!-- Import SE event-handling + Twitch events -->
+<script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/twitch/Events.min.js"></script>
+```
+```html
+<!-- Only import DOM utilities -->
+<script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/DOM.min.js"></script>
+```
+
+Available standalone modules: `Core.min.js`, `DOM.min.js`, `Utils.min.js`, `Queue.min.js`, `Events.min.js`, `twitch/Events.min.js`, and `twitch/ChatMessage.min.js`.
+
+> **Plug-and-play events:** Importing or loading a platform provider such as `twitch/Events.min.js` (or any future provider) **automatically includes and initializes the StreamElements base events (`window.Events`) — and only once**. Even if you include `Events.min.js` together with one or more provider scripts in any order, they share the same single `window.Events` dispatcher without duplicate listeners.
+
+Make sure to set the `defer` attribute on the script tag or the script will not work properly.
 
 If you find any bugs or have general improvements, feel free to contribute or report those.
 
 ## Usage
-For a quick-start you can check out this preset example overlay with each event implemented:
+Just include the script, and you'll have access to all the functions and classes (`Core`, `DOM`, `Events`, `Queue`, `Utils`, `TwitchEvents`, and `TwitchChatMessage`).
 
-[https://streamelements.com/dashboard/overlays/share/6025327a79af692b94ee6f44](https://streamelements.com/dashboard/overlays/share/6025327a79af692b94ee6f44)
+The script will register itself on the `window` instance and auto-initialize its components.
 
-Just include the script and you'll have access to all the functions and classes.
+The listener functions for events start with `"on"` followed by the event name in PascalCase syntax: `onEventName`.
 
-The script will register itself to the window instance and auto-initialize its components.
-
-The listener functions for events start with "on" followed by the event name in camel case syntax: `onEventName`
-
-A list of all available events and their properties can be found [here](https://reboot0-de.github.io/se-tools/tutorial-Events.html).
-
-Handling new subscriptions would be shortened to just this:
+Handling new subscriptions is shortened to just this:
 
 ```javascript
-function onSubscriber(event)
+function onNewSubscription(event)
 {
   DOM.setText("#myAlertText", `${event.name} has subscribed!`);
 }
 ```
 
-You can even destruct parameters to limit the scope to only necessary properties:
+Handle returning subscribers (resubs) separately with `onResub`:
 
 ```javascript
-function onResub({name, amount} = event)
+function onResub({ name, amount })
 {
   DOM.setText("#myAlertText", `${name} has resubscribed for ${amount} months!`);
 }
 ```
 
-You may have noticed the `DOM.setText()` function in the examples above.
+Or handle both new subscriptions and resubs together with `onSubscription`:
 
-Yes, this library also comes with some extra modules to (hopefully) make working with the StreamElements ecosystem as easy as possible.
+```javascript
+function onSubscription({ name, amount })
+{
+  DOM.setText("#myAlertText", `${name} subscribed for ${amount} month(s)!`);
+}
+```
 
-A more in-depth explanation of all modules can also be found in the docs.
+
+Learn more about Events in the tutorial section: [`Event Handling`](./typedoc/tutorials/Events.md)
+  
+
+For Twitch chat messages, wrap the incoming event with `TwitchChatMessage`:
+
+```javascript
+function onChatMessage(event)
+{
+  const msg = new TwitchChatMessage(event);
+  if (msg.isCommand("hello"))
+  {
+    console.log(`${msg.getDisplayName()} said hello!`);
+  }
+}
+```
+
+A more in-depth explanation of all modules and events can be found in the docs.
+
+## Upgrading from v1
+Version 2.0.0 introduces breaking changes to global names, event listener names, `TwitchChatMessage`, `DOM.setCSS`, and `Utils`. See [CHANGELOG.md](./CHANGELOG.md) for the complete list of breaking changes and before/after migration examples.
 
 ## Support
 If you want to report a bug or have technical questions regarding this library, you can open a new issue on [GitHub](https://github.com/reboot0-de/se-tools/issues).
 
-For more general StreamElements development questions, you can join the [SE Developers](https://strms.net/se_developers) server.
+For general support questions you can use the official [StreamElements Discord](https://discord.com/invite/se) server.
 
-For non-development support questions you can use the official [StreamElements Discord](https://discord.com/invite/se) server.
+If you find a critical or urgent bug, you can also reach me on Discord at `@reboot0`.
 
-However, none of these will offer support via personal/direct messages.
-
-If you found a more critical or urgent bug you can also add me on Discord under @reboot0
-
-## Building
+## Building & Development
 In most cases, you just want to include the already compiled file without needing to build anything.
 
-If you modified or added some code and want to recompile the output, you can use the following npm scripts:
+If you modified or added some code and want to recompile or verify the project, you can use the following npm scripts (or alternatively use yarn):
 
-- `yarn jsdoc` or `npm run "jsdoc"` - Generates & updates the documentation pages (locally).
-- `yarn build` or `npm run "build"` - Recompiles and minifies the modules to the final `dist/se-tools.min.js` JavaScript file.
+- `npm run build` - Compiles and minifies each module into its own browser-compatible file (`dist/[module].min.js`) and bundles all of them into the combined `dist/se-tools.min.js`.
+- `npm run build:modules` - Compiles and minifies each module into its own browser-compatible file only.
+- `npm run build:bundle` - Compiles and minifies only the all-in-one `dist/se-tools.min.js` bundle.
+- `npm run build -- --env module=<ModuleName>` - Compiles a specific module (e.g. `DOM`, `twitch/Events`, `Queue`).
+- `npm run docs` - Generates & updates the documentation pages with TypeDoc (`docs/`).
+- `npm run test` - Runs the unit test suite.
+- `npm run typecheck` - Validates JavaScript JSDoc types with TypeScript.

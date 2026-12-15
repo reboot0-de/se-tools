@@ -1,0 +1,65 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Reboot0's Widget Tools v2",
+  "entryPoints": [
+    "modules"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "readme": "README.md",
+  "includeVersion": false,
+  "cleanOutputDir": true,
+  "excludeReferences": true,
+  "gitRevision": "main",
+  "favicon": "typedoc/static/favicon.ico",
+  "customCss": [
+    "typedoc/style.css"
+  ],
+  "customJs": "typedoc/custom.js",
+  "projectDocuments": [
+    "CHANGELOG.md",
+    "typedoc/tutorials/*.md"
+  ],
+  "groupOrder": [
+    "Documents",
+    "Tutorials",
+    "Modules",
+    "*"
+  ],
+  "navigation": {
+    "includeGroups": true,
+    "includeCategories": true,
+    "includeFolders": false
+  },
+  "darkHighlightTheme": "github-dark-high-contrast",
+  "lightHighlightTheme": "github-light-high-contrast",
+  "navigationLinks": {
+    "Getting Started": "index.html",
+    "Overlay Editor Docs": "https://dev.streamelements.com/docs/widgets-old",
+    "SE API Docs": "https://dev.streamelements.com/docs/api-docs"
+  },
+  "modifierTags": [
+    "@public",
+    "@protected",
+    "@private",
+    "@static",
+    "@readonly",
+    "@override",
+    "@internal",
+    "@hidden",
+    "@ignore"
+  ],
+  "inlineTags": [
+    "@link",
+    "@inheritDoc",
+    "@label",
+    "@linkcode",
+    "@linkplain",
+    "@include",
+    "@includeCode",
+    "@see"
+  ],
+  "searchInComments": true,
+  "searchInDocuments": true,
+  "markdownLinkExternal": true
+}

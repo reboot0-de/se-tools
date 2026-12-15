@@ -1,9 +1,18 @@
-import DOM    from './modules/DOM';
-import Events from './modules/Events';
-import Queue  from './modules/Queue';
-import Utils  from './modules/Utils';
+import Core   from './modules/Core.mjs';
+import DOM    from './modules/DOM.mjs';
+import Events from './modules/Events.mjs';
+import Queue  from './modules/Queue.mjs';
+import Utils  from './modules/Utils.mjs';
 
-window.DOM    = DOM;
-window.Events = new Events();
-window.Queue  = new Queue();
-window.Utils  = Utils;
+import TwitchEvents      from './modules/twitch/Events.mjs';
+import TwitchChatMessage from './modules/twitch/ChatMessage.mjs';
+
+export {
+  Core,
+  DOM,
+  Events,
+  Queue,
+  Utils,
+  TwitchEvents,
+  TwitchChatMessage,
+};

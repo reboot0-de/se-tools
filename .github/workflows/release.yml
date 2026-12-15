@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+
+      - name: Verify dist bundles exist in tagged commit
+        run: |
+          test -f dist/se-tools.min.js
+          test -f dist/Events.min.js
+          test -f dist/twitch/Events.min.js
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Typecheck and run tests
+        run: |
+          npm run typecheck
+          npm run test
+
+      - name: Create GitHub Release with jsDelivr CDN links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          MAJOR="${VERSION%%.*}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, skipping creation."
+            exit 0
+          fi
+
+          cat <<EOF > release-notes.md
+          ### CDN (jsDelivr)
+
+          \`\`\`html
+          <!-- Track latest v${MAJOR}.x (recommended) -->
+          <script defer src="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${MAJOR}/dist/se-tools.min.js"></script>
+
+          <!-- Pinned exact version -->
+          <script defer src="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${VERSION}/dist/se-tools.min.js"></script>
+          \`\`\`
+
+          Standalone modules are also served under \`dist/\` (for example \`dist/DOM.min.js\`, \`dist/Events.min.js\`, \`dist/twitch/Events.min.js\`, \`dist/twitch/ChatMessage.min.js\`).
+          EOF
+
+          gh release create "$TAG" dist/se-tools.min.js \
+            --title "$TAG" \
+            --notes-file release-notes.md \
+            --generate-notes

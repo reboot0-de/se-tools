@@ -1,0 +1,336 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>CHANGELOG | Reboot0&#39;s Widget Tools v2</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for Reboot0's Widget Tools v2"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script defer src="../assets/custom.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Reboot0&#39;s Widget Tools v2</a>
+<div id="tsd-toolbar-links"><a href="index.html">Getting Started</a><a href="https://dev.streamelements.com/docs/widgets-old">Overlay Editor Docs</a><a href="https://dev.streamelements.com/docs/api-docs">SE API Docs</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">CHANGELOG</a></li></ul></div>
+<div class="tsd-panel tsd-typography"><h1 id="changelog" class="tsd-anchor-link">Changelog<a href="#changelog" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>All notable changes and breaking changes between <strong>v1.x</strong> and <strong>v2.0.0</strong> are documented here, along with migration examples.</p>
+<hr>
+<h2 id="200-breaking-changes--migration-guide" class="tsd-anchor-link">[2.0.0] — Breaking Changes &amp; Migration Guide<a href="#200-breaking-changes--migration-guide" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="1-global-names-modular-events-provider-plugins" class="tsd-anchor-link">1. Global Names, Modular Events &amp; Provider Plugins<a href="#1-global-names-modular-events-provider-plugins" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>In v2, events are split into a <strong>StreamElements core dispatcher</strong> (<code>modules/Events.mjs</code> → <code>window.Events</code>) and <strong>plug-and-play platform provider plugins</strong> (starting with <code>modules/twitch/Events.mjs</code> → <code>window.TwitchEvents</code>). All source files use <code>.mjs</code> (ES modules), and individual modules can be loaded standalone from <code>dist/</code> in addition to the combined <code>dist/se-tools.min.js</code> bundle.</p>
+<blockquote>
+<p><strong>Auto-loading base events:</strong> Importing <code>modules/twitch/Events.mjs</code> (or loading <code>dist/twitch/Events.min.js</code>, or any future provider such as YouTube/Kick) automatically bundles and initializes the StreamElements base <code>Events</code> dispatcher <strong>once</strong> on <code>window.Events</code>. Loading both <code>dist/Events.min.js</code> and one or more provider scripts in any order shares the same single <code>window.Events</code> instance without duplicate listeners.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>v1.x</th>
+<th>v2.0.0</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window.Events</code> <em>(SE + Twitch combined)</em></td>
+<td><code>window.Events</code> <em>(SE core)</em> + <code>window.TwitchEvents</code> <em>(Twitch plugin)</em></td>
+<td>Twitch-specific options like <code>disableSenderCorrection()</code> moved to <code>window.TwitchEvents</code>; debug mode &amp; listener lifecycle remain on <code>window.Events</code></td>
+</tr>
+<tr>
+<td><em>(internal only)</em></td>
+<td><code>window.TwitchChatMessage</code></td>
+<td>Now exposed globally for explicit instantiation</td>
+</tr>
+<tr>
+<td><em>(new)</em></td>
+<td><code>window.Core</code></td>
+<td>Houses <code>funcExists</code> and <code>callFunc</code> (moved from <code>Utils</code>)</td>
+</tr>
+<tr>
+<td><code>modules/Events.js</code></td>
+<td><code>modules/Events.mjs</code> + <code>modules/twitch/Events.mjs</code></td>
+<td>Emitted as <code>dist/Events.min.js</code> and <code>dist/twitch/Events.min.js</code></td>
+</tr>
+<tr>
+<td><code>modules/ChatMessage.js</code></td>
+<td><code>modules/twitch/ChatMessage.mjs</code></td>
+<td>Emitted as <code>dist/twitch/ChatMessage.min.js</code></td>
+</tr>
+<tr>
+<td><code>modules/*.js</code></td>
+<td><code>modules/*.mjs</code></td>
+<td>Also emitted individually as <code>dist/*.min.js</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Before (v1):</strong></p>
+<pre><code class="javascript"><span class="hl-1">window.Events.</span><span class="hl-6">disableSenderCorrection</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>After (v2):</strong></p>
+<pre><code class="javascript"><span class="hl-0">// Twitch-specific option moved to window.TwitchEvents</span><br/><span class="hl-1">window.TwitchEvents.</span><span class="hl-6">disableSenderCorrection</span><span class="hl-1">();</span><br/><br/><span class="hl-0">// Core dispatcher options (debug logging, unregistering listeners, registering custom providers) live on window.Events</span><br/><span class="hl-1">window.Events.</span><span class="hl-6">debugEvents</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+<hr>
+<h3 id="2-event-handler-renames-events-to-twitchevents" class="tsd-anchor-link">2. Event Handler Renames (Events to TwitchEvents)<a href="#2-event-handler-renames-events-to-twitchevents" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h4 id="subscription-handler-split-onsubscriber" class="tsd-anchor-link">Subscription Handler Split (onSubscriber)<a href="#subscription-handler-split-onsubscriber" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li><strong><code>onSubscriber(data)</code> has been removed.</strong>
+<ul>
+<li>Use <strong><code>onNewSubscription(data)</code></strong> for first-time (month 1, non-gifted) subscriptions only.</li>
+<li>Use <strong><code>onSubscription(data)</code></strong> for both new subscriptions and resubs together.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Before (v1):</strong></p>
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onSubscriber</span><span class="hl-1">(</span><span class="hl-7">data</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setText</span><span class="hl-1">(</span><span class="hl-4">&quot;#alert&quot;</span><span class="hl-1">, </span><span class="hl-4">`${</span><span class="hl-1">data</span><span class="hl-4">.</span><span class="hl-1">name</span><span class="hl-4">} subscribed!`</span><span class="hl-1">);</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>After (v2):</strong></p>
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onNewSubscription</span><span class="hl-1">(</span><span class="hl-7">data</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setText</span><span class="hl-1">(</span><span class="hl-4">&quot;#alert&quot;</span><span class="hl-1">, </span><span class="hl-4">`${</span><span class="hl-1">data</span><span class="hl-4">.</span><span class="hl-1">name</span><span class="hl-4">} subscribed for the first time!`</span><span class="hl-1">);</span><br/><span class="hl-1">}</span><br/><br/><span class="hl-0">// Or handle both new subs and resubs in one function:</span><br/><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onSubscription</span><span class="hl-1">(</span><span class="hl-7">data</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setText</span><span class="hl-1">(</span><span class="hl-4">&quot;#alert&quot;</span><span class="hl-1">, </span><span class="hl-4">`${</span><span class="hl-1">data</span><span class="hl-4">.</span><span class="hl-1">name</span><span class="hl-4">} subscribed (${</span><span class="hl-1">data</span><span class="hl-4">.</span><span class="hl-1">amount</span><span class="hl-4">} month(s))!`</span><span class="hl-1">);</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h4 id="chat-message-handler-rename-onmessage-to-onchatmessage" class="tsd-anchor-link">Chat Message Handler Rename (onMessage to onChatMessage)<a href="#chat-message-handler-rename-onmessage-to-onchatmessage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li><strong><code>onMessage(chatMessage)</code> has been renamed to <code>onChatMessage(event)</code>.</strong></li>
+<li>For better flexibility and lower overhead, incoming chat messages are <strong>no longer automatically wrapped</strong> in a <code>ChatMessage</code> instance. Wrap the raw event explicitly with <code>new TwitchChatMessage(event)</code> when needed.</li>
+</ul>
+<p><strong>Before (v1):</strong></p>
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onMessage</span><span class="hl-1">(</span><span class="hl-7">message</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-5">if</span><span class="hl-1"> (message.</span><span class="hl-6">isBroadcaster</span><span class="hl-1">())</span><br/><span class="hl-1">  {</span><br/><span class="hl-1">    console.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-4">`${</span><span class="hl-1">message</span><span class="hl-4">.</span><span class="hl-1">username</span><span class="hl-4">}: ${</span><span class="hl-1">message</span><span class="hl-4">.</span><span class="hl-1">text</span><span class="hl-4">}`</span><span class="hl-1">);</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>After (v2):</strong></p>
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onChatMessage</span><span class="hl-1">(</span><span class="hl-7">event</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-3">message</span><span class="hl-1"> </span><span class="hl-5">=</span><span class="hl-1"> </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-6">TwitchChatMessage</span><span class="hl-1">(event);</span><br/><span class="hl-1">  </span><span class="hl-5">if</span><span class="hl-1"> (message.</span><span class="hl-6">isBroadcaster</span><span class="hl-1">())</span><br/><span class="hl-1">  {</span><br/><span class="hl-1">    console.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-4">`${</span><span class="hl-1">message</span><span class="hl-4">.</span><span class="hl-6">getDisplayName</span><span class="hl-4">()</span><span class="hl-4">}: ${</span><span class="hl-1">message</span><span class="hl-4">.</span><span class="hl-6">getText</span><span class="hl-4">()</span><span class="hl-4">}`</span><span class="hl-1">);</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h4 id="new-event-handler" class="tsd-anchor-link">New event handler<a href="#new-event-handler" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li>Added <strong><code>onStoreRedemption(data)</code></strong> for StreamElements store redemptions.</li>
+</ul>
+<hr>
+<h3 id="3-twitchchatmessage-redesign" class="tsd-anchor-link">3. TwitchChatMessage Redesign<a href="#3-twitchchatmessage-redesign" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>TwitchChatMessage</code> no longer copies event fields onto instance properties in the constructor. Instead, it stores only <code>this.event</code> and exposes getter methods.</p>
+<h4 id="replaced-instance-properties" class="tsd-anchor-link">Replaced instance properties<a href="#replaced-instance-properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<table>
+<thead>
+<tr>
+<th>v1 Property</th>
+<th>v2 Getter Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>msg.username</code></td>
+<td><code>msg.getDisplayName()</code> <em>(display name)</em> or <code>msg.getUsername()</code> <em>(lowercase login <code>nick</code>)</em></td>
+</tr>
+<tr>
+<td><code>msg.userId</code></td>
+<td><code>msg.getUserId()</code></td>
+</tr>
+<tr>
+<td><code>msg.channel</code></td>
+<td><code>msg.getChannel()</code></td>
+</tr>
+<tr>
+<td><code>msg.text</code></td>
+<td><code>msg.getText()</code></td>
+</tr>
+<tr>
+<td><code>msg.renderedText</code></td>
+<td><code>msg.getRenderedText()</code></td>
+</tr>
+<tr>
+<td><code>msg.badges</code></td>
+<td><code>msg.getBadges()</code></td>
+</tr>
+<tr>
+<td><code>msg.badgeInfo</code></td>
+<td><code>msg.getBadgeInfo()</code></td>
+</tr>
+<tr>
+<td><code>msg.customRewardId</code></td>
+<td><code>msg.getCustomRewardId()</code></td>
+</tr>
+<tr>
+<td><code>msg.emotes</code></td>
+<td><code>msg.getEmotes()</code></td>
+</tr>
+<tr>
+<td><code>msg.msgId</code></td>
+<td><code>msg.getMessageId()</code></td>
+</tr>
+<tr>
+<td><code>msg.time</code></td>
+<td><code>msg.getTimestamp()</code></td>
+</tr>
+<tr>
+<td><code>msg.raw</code></td>
+<td><code>msg.getRawEvent()</code> <em>(or <code>msg.event</code>)</em></td>
+</tr>
+<tr>
+<td><code>msg.stats</code></td>
+<td><code>msg.getStats()</code></td>
+</tr>
+<tr>
+<td><code>msg.roles</code></td>
+<td><code>msg.getRoles()</code> <em>(or direct checks: <code>isBroadcaster()</code>, <code>isModerator()</code>, <code>isLeadModerator()</code>, <code>isVIP()</code>, <code>isSubscriber()</code>, <code>isBot()</code>)</em></td>
+</tr>
+</tbody>
+</table>
+<h4 id="removed-renamed-methods" class="tsd-anchor-link">Removed / renamed methods<a href="#removed-renamed-methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<table>
+<thead>
+<tr>
+<th>v1 Method</th>
+<th>v2 Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>msg.hasRole(role)</code></td>
+<td>Direct role checks (<code>isBroadcaster()</code>, <code>isModerator()</code>, etc.), <code>msg.getRoles()</code>, or <code>msg.hasBadge(type)</code></td>
+</tr>
+<tr>
+<td><code>msg.isStaff()</code></td>
+<td><code>msg.hasBadge(&quot;staff&quot;)</code> <em>(or <code>msg.getRoles().staff</code>)</em></td>
+</tr>
+<tr>
+<td><code>msg.getCommand(withArgs)</code></td>
+<td><code>msg.getCommandArgs(cmdPrefix = &quot;!&quot;)</code> <em>(always returns <code>{ command, args } | null</code>)</em></td>
+</tr>
+</tbody>
+</table>
+<h4 id="behavioral-changes" class="tsd-anchor-link">Behavioral changes<a href="#behavioral-changes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li><strong>Username comparisons</strong>: <code>usernameOnList()</code>, <code>hasUsername()</code>, <code>usernameContains()</code>, and <code>usernameContainsRegex()</code> now match against <code>getUsername()</code> (lowercase Twitch login <code>nick</code>) instead of <code>displayName</code>.</li>
+<li><strong>Command matching</strong>: <code>isCommand(cmdName, cmdPrefix)</code> is now case-insensitive and matches exact command words (e.g., <code>isCommand(&quot;so&quot;)</code> no longer falsely matches <code>!song</code>). <code>getCommandArgs(cmdPrefix)</code> supports custom prefixes and preserves <code>@mentions</code>, URLs, punctuation, and Unicode characters.</li>
+<li><strong>Stats</strong>: <code>getStats()</code> now accurately counts uppercase letters and special characters, excludes whitespace from character percentages, and returns percentages in the <code>0–100</code> range (matching <code>Utils.getPercentageOf</code>).</li>
+<li><strong>Founder badges</strong>: <code>isSubscriber()</code>, <code>getTierBadge()</code>, and <code>getMonthsSubscribed()</code> now recognize Twitch Channel Founder badges (<code>founder/&lt;months&gt;</code>).</li>
+</ul>
+<h4 id="new-methods" class="tsd-anchor-link">New methods<a href="#new-methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li><code>getMessageId()</code>, <code>getRawEvent()</code>, <code>getBadgeInfo()</code>, <code>getCustomRewardId()</code>, <code>getEmotes()</code>, <code>getBadgesAsHTML(className)</code>, <code>hasBadge(type)</code>, <code>hasBadgeRegex(regex)</code>, <code>hasFoundersBadge()</code>, <code>isLeadModerator()</code>, <code>isBot()</code>, <code>getTags()</code>, <code>getTag(key)</code>, <code>hasTag(key)</code>, <code>hasBoolTag(key)</code>, <code>isFirstTimeChatter()</code>, <code>isReply()</code>, <code>getRoomId()</code>, <code>isSharedChatMessage()</code>.</li>
+</ul>
+<hr>
+<h3 id="4-dom-breaking-changes" class="tsd-anchor-link">4. DOM Breaking Changes<a href="#4-dom-breaking-changes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h4 id="domsetcss-overwrites-inline-styles" class="tsd-anchor-link">DOM.setCSS Overwrites Inline Styles<a href="#domsetcss-overwrites-inline-styles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li>In v1, <code>DOM.setCSS(selector, cssObj)</code> merged properties into existing inline styles.</li>
+<li>In v2, <strong><code>DOM.setCSS(selector, cssObj)</code> clears all existing inline styles first</strong> and applies only the provided declarations.</li>
+<li>Use <strong><code>DOM.mergeCSS(selector, cssObj)</code></strong> if you want the v1 merging behavior.</li>
+</ul>
+<p><strong>Before (v1):</strong></p>
+<pre><code class="javascript"><span class="hl-0">// Merged into existing inline styles</span><br/><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setCSS</span><span class="hl-1">(</span><span class="hl-4">&quot;#box&quot;</span><span class="hl-1">, { color: </span><span class="hl-4">&quot;red&quot;</span><span class="hl-1">, fontSize: </span><span class="hl-4">&quot;16px&quot;</span><span class="hl-1"> });</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>After (v2):</strong></p>
+<pre><code class="javascript"><span class="hl-0">// Merge into existing inline styles</span><br/><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">mergeCSS</span><span class="hl-1">(</span><span class="hl-4">&quot;#box&quot;</span><span class="hl-1">, { color: </span><span class="hl-4">&quot;red&quot;</span><span class="hl-1">, fontSize: </span><span class="hl-4">&quot;16px&quot;</span><span class="hl-1"> });</span><br/><br/><span class="hl-0">// Or overwrite all inline styles intentionally</span><br/><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setCSS</span><span class="hl-1">(</span><span class="hl-4">&quot;#box&quot;</span><span class="hl-1">, { color: </span><span class="hl-4">&quot;red&quot;</span><span class="hl-1">, fontSize: </span><span class="hl-4">&quot;16px&quot;</span><span class="hl-1"> });</span>
+</code><button type="button">Copy</button></pre>
+
+<h4 id="behavioral-improvements" class="tsd-anchor-link">Behavioral improvements<a href="#behavioral-improvements" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4>
+<ul>
+<li><code>DOM.setCSSProp</code>, <code>DOM.mergeCSS</code>, <code>DOM.setCSS</code>, and <code>DOM.getCSS</code> now support CSS custom properties (<code>--my-var</code>) as well as both camelCase and kebab-case property names.</li>
+<li><code>DOM.hasDataAttr</code>, <code>DOM.getDataAttr</code>, <code>DOM.setDataAttr</code>, and <code>DOM.remDataAttr</code> now accept camelCase (<code>&quot;msgId&quot;</code>), kebab-case (<code>&quot;msg-id&quot;</code>), or <code>&quot;data-msg-id&quot;</code>.</li>
+<li><code>DOM.onEach</code>, <code>DOM.setVolume</code>, <code>DOM.setDataAttr</code>, and <code>DOM.remDataAttr</code> now consistently operate on single <code>Element</code> instances as well as all elements matching a selector.</li>
+<li><code>DOM.updateSrc</code> now automatically calls <code>.load()</code> on <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> elements when updating their source.</li>
+</ul>
+<hr>
+<h3 id="5-utils-breaking-changes" class="tsd-anchor-link">5. Utils Breaking Changes<a href="#5-utils-breaking-changes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>v1 Method</th>
+<th>v2 Status / Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Utils.funcExists(funcName)</code></td>
+<td>Moved to <strong><code>Core.funcExists(funcName)</code></strong> <em>(now checks <code>typeof === 'function'</code>)</em></td>
+</tr>
+<tr>
+<td><code>Utils.callFunc(funcName, ...params)</code></td>
+<td>Moved to <strong><code>Core.callFunc(funcName, ...params)</code></strong></td>
+</tr>
+<tr>
+<td><code>Utils.resumeSEQueue()</code></td>
+<td><strong>Removed</strong> — call <code>window.SE_API?.resumeQueue()</code> directly</td>
+</tr>
+<tr>
+<td><code>Utils.resolves(path, item)</code></td>
+<td><strong>Removed</strong> — use native optional chaining (<code>item?.a?.b !== undefined</code>)</td>
+</tr>
+<tr>
+<td><code>Utils.parseTier(value, primeAsTier1)</code></td>
+<td><strong>Removed</strong> — use <code>TwitchChatMessage.getTierBadge()</code> for chat badges or check <code>event.tier</code> directly</td>
+</tr>
+<tr>
+<td><code>Utils.isWholeNumber(value)</code></td>
+<td><strong>Removed</strong> — use native <code>Number.isInteger(value)</code></td>
+</tr>
+<tr>
+<td><code>Utils.formatTimerValue(number)</code></td>
+<td><strong>Removed</strong> — use <code>String(number).padStart(2, '0')</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="6-queue-changes" class="tsd-anchor-link">6. Queue Changes<a href="#6-queue-changes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li><strong><code>Queue.create()</code></strong> creates additional independent <code>Queue</code> instances (useful in browser widgets where <code>window.Queue</code> is already an initialized default instance).</li>
+<li><strong><code>processFirst(promiseFunc, delayAfter, funcBeforeResolve)</code></strong> now immediately resolves to <code>false</code> when the queue is empty or busy (instead of returning a permanently pending <code>Promise</code>), resolves to <code>true</code> after processing an item, and always removes the item and unlocks the queue if <code>promiseFunc</code> throws or rejects.</li>
+<li><strong><code>processEach(promiseFunc, delayBetween, funcBeforeResolve)</code></strong> now returns a <code>Promise&lt;void&gt;</code> that resolves once the queue drains, and accepts either <code>true</code> (calls <code>SE_API.resumeQueue()</code>) or a custom callback function as the third parameter.</li>
+</ul>
+<hr>
+<h3 id="7-build-browser-support-tooling" class="tsd-anchor-link">7. Build, Browser Support &amp; Tooling<a href="#7-build-browser-support-tooling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li><strong>Minimum browser target</strong>: Updated Babel target to <strong>Chromium 103+</strong> (compatible with OBS Studio 30+ Browser Source and all modern browsers).</li>
+<li><strong>Modular builds</strong>: <code>npm run build</code> now outputs both the combined <code>dist/se-tools.min.js</code> and standalone per-module bundles (<code>dist/Core.min.js</code>, <code>dist/DOM.min.js</code>, <code>dist/Events.min.js</code>, <code>dist/Queue.min.js</code>, <code>dist/Utils.min.js</code>, <code>dist/twitch/Events.min.js</code>, <code>dist/twitch/ChatMessage.min.js</code>).</li>
+<li><strong>CDN hosting (jsDelivr)</strong>: Releases tagged on GitHub (<code>v2.x.x</code>) are served automatically via jsDelivr (<code>https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/se-tools.min.js</code>) without manual hosting.</li>
+<li><strong>Documentation</strong>: Migrated from JSDoc to <strong>TypeDoc</strong> (<code>npm run docs</code>).</li>
+</ul>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#changelog"><span>Changelog</span></a>
+<ul>
+<li><a href="#200-breaking-changes--migration-guide"><span>[2.0.0] — <wbr/>Breaking <wbr/>Changes &amp; <wbr/>Migration <wbr/>Guide</span></a></li>
+<li>
+<ul>
+<li><a href="#1-global-names-modular-events-provider-plugins"><span>1. <wbr/>Global <wbr/>Names, <wbr/>Modular <wbr/>Events &amp; <wbr/>Provider <wbr/>Plugins</span></a></li>
+<li><a href="#2-event-handler-renames-events-to-twitchevents"><span>2. <wbr/>Event <wbr/>Handler <wbr/>Renames (<wbr/>Events to <wbr/>Twitch<wbr/>Events)</span></a></li>
+<li>
+<ul>
+<li><a href="#subscription-handler-split-onsubscriber"><span>Subscription <wbr/>Handler <wbr/>Split (on<wbr/>Subscriber)</span></a></li>
+<li><a href="#chat-message-handler-rename-onmessage-to-onchatmessage"><span>Chat <wbr/>Message <wbr/>Handler <wbr/>Rename (on<wbr/>Message to on<wbr/>Chat<wbr/>Message)</span></a></li>
+<li><a href="#new-event-handler"><span>New event handler</span></a></li></ul></li>
+<li><a href="#3-twitchchatmessage-redesign"><span>3. <wbr/>Twitch<wbr/>Chat<wbr/>Message <wbr/>Redesign</span></a></li>
+<li>
+<ul>
+<li><a href="#replaced-instance-properties"><span>Replaced instance properties</span></a></li>
+<li><a href="#removed-renamed-methods"><span>Removed / renamed methods</span></a></li>
+<li><a href="#behavioral-changes"><span>Behavioral changes</span></a></li>
+<li><a href="#new-methods"><span>New methods</span></a></li></ul></li>
+<li><a href="#4-dom-breaking-changes"><span>4. <wbr/>DOM <wbr/>Breaking <wbr/>Changes</span></a></li>
+<li>
+<ul>
+<li><a href="#domsetcss-overwrites-inline-styles"><span>DOM.set<wbr/>CSS <wbr/>Overwrites <wbr/>Inline <wbr/>Styles</span></a></li>
+<li><a href="#behavioral-improvements"><span>Behavioral improvements</span></a></li></ul></li>
+<li><a href="#5-utils-breaking-changes"><span>5. <wbr/>Utils <wbr/>Breaking <wbr/>Changes</span></a></li>
+<li><a href="#6-queue-changes"><span>6. <wbr/>Queue <wbr/>Changes</span></a></li>
+<li><a href="#7-build-browser-support-tooling"><span>7. <wbr/>Build, <wbr/>Browser <wbr/>Support &amp; <wbr/>Tooling</span></a></li></ul></li></ul></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="index.html" class="tsd-nav-link">Getting Started</a><a href="https://dev.streamelements.com/docs/widgets-old" class="tsd-nav-link">Overlay Editor Docs</a><a href="https://dev.streamelements.com/docs/api-docs" class="tsd-nav-link">SE API Docs</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">Reboot0&#39;s Widget Tools v2</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

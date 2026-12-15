@@ -1,0 +1,879 @@
+/**
+ * TypeDoc Custom Stylesheet — Minimalist Monochrome (Black, White & Material Amber)
+ * for se-tools (Widget Tools)
+ *
+ * Flat, gradient-free editorial serif design with crisp category dividers and
+ * oversized, high-contrast code blocks and signatures.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ==========================================================================
+   Design Tokens & Theme Variables (Black, White & Material Amber — No Gradients)
+   ========================================================================== */
+
+:root {
+  --font-family: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Material Design Amber Scale */
+  --se-amber: #ffc107;        /* Amber 500 */
+  --se-amber-bright: #ffd54f; /* Amber 300 */
+  --se-amber-mid: #ffb300;    /* Amber 600 */
+  --se-amber-dark: #ff8f00;   /* Amber 800 */
+  --se-amber-ink: #9e5a00;    /* High-contrast amber text on white */
+}
+
+/* Dark Theme (Matte Black / Crisp White / Material Amber) */
+:root[data-theme="dark"] {
+  --color-background: #0a0a0a;
+  --color-background-secondary: #121212;
+  --color-background-active: #1c1c1c;
+  --color-background-warning: #1f1a0d;
+  --color-warning-text: var(--se-amber-bright);
+
+  --color-accent: var(--se-amber);
+  --color-active-menu-item: #1c1c1c;
+  --color-link: var(--se-amber-bright);
+  --color-link-hover: #ffffff;
+  --color-text: #efefef;
+  --color-contrast-text: #ffffff;
+  --color-text-aside: #9e9e9e;
+  --color-icon-background: #161616;
+  --color-icon-text: #ffffff;
+  --color-focus-outline: var(--se-amber);
+
+  --color-ts-keyword: var(--se-amber-bright);
+  --color-ts-class: #ffffff;
+  --color-ts-method: var(--se-amber);
+  --color-ts-function: var(--se-amber);
+  --color-ts-property: #d6d6d6;
+  --color-ts-variable: #d6d6d6;
+  --color-ts-interface: #ffffff;
+  --color-ts-module: var(--se-amber);
+
+  --se-surface: #121212;
+  --se-surface-elevated: #171717;
+  --se-code-bg: #000000;
+  --se-inline-code-bg: #1b1b1b;
+  --se-border: #262626;
+  --se-border-strong: #3a3a3a;
+  --se-divider: #2a2a2a;
+  --se-accent-soft: rgba(255, 193, 7, 0.14);
+  --se-accent-border: var(--se-amber);
+}
+
+/* Light Theme (Pure White / Ink Black / Material Amber) */
+:root[data-theme="light"] {
+  --color-background: #ffffff;
+  --color-background-secondary: #f7f7f7;
+  --color-background-active: #efefef;
+  --color-background-warning: #fff8e1;
+  --color-warning-text: var(--se-amber-ink);
+
+  --color-accent: var(--se-amber-dark);
+  --color-active-menu-item: #f2f2f2;
+  --color-link: var(--se-amber-ink);
+  --color-link-hover: #0a0a0a;
+  --color-text: #141414;
+  --color-contrast-text: #000000;
+  --color-text-aside: #5c5c5c;
+  --color-icon-background: #f2f2f2;
+  --color-icon-text: #0a0a0a;
+  --color-focus-outline: var(--se-amber-dark);
+
+  --color-ts-keyword: var(--se-amber-ink);
+  --color-ts-class: #000000;
+  --color-ts-method: var(--se-amber-ink);
+  --color-ts-function: var(--se-amber-ink);
+  --color-ts-property: #2b2b2b;
+  --color-ts-variable: #2b2b2b;
+  --color-ts-interface: #000000;
+  --color-ts-module: var(--se-amber-ink);
+
+  --se-surface: #fafafa;
+  --se-surface-elevated: #ffffff;
+  --se-code-bg: #f6f6f6;
+  --se-inline-code-bg: #efefef;
+  --se-border: #e4e4e4;
+  --se-border-strong: #c8c8c8;
+  --se-divider: #dedede;
+  --se-accent-soft: rgba(255, 179, 0, 0.14);
+  --se-accent-border: var(--se-amber-mid);
+}
+
+/* OS Preference Fallback (honors OS when user explicitly selects "OS") */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="os"] {
+    --color-background: #0a0a0a;
+    --color-background-secondary: #121212;
+    --color-background-active: #1c1c1c;
+    --color-background-warning: #1f1a0d;
+    --color-warning-text: var(--se-amber-bright);
+
+    --color-accent: var(--se-amber);
+    --color-active-menu-item: #1c1c1c;
+    --color-link: var(--se-amber-bright);
+    --color-link-hover: #ffffff;
+    --color-text: #efefef;
+    --color-contrast-text: #ffffff;
+    --color-text-aside: #9e9e9e;
+    --color-icon-background: #161616;
+    --color-icon-text: #ffffff;
+    --color-focus-outline: var(--se-amber);
+
+    --color-ts-keyword: var(--se-amber-bright);
+    --color-ts-class: #ffffff;
+    --color-ts-method: var(--se-amber);
+    --color-ts-function: var(--se-amber);
+    --color-ts-property: #d6d6d6;
+    --color-ts-variable: #d6d6d6;
+    --color-ts-interface: #ffffff;
+    --color-ts-module: var(--se-amber);
+
+    --se-surface: #121212;
+    --se-surface-elevated: #171717;
+    --se-code-bg: #000000;
+    --se-inline-code-bg: #1b1b1b;
+    --se-border: #262626;
+    --se-border-strong: #3a3a3a;
+    --se-divider: #2a2a2a;
+    --se-accent-soft: rgba(255, 193, 7, 0.14);
+    --se-accent-border: var(--se-amber);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="os"] {
+    --color-background: #ffffff;
+    --color-background-secondary: #f7f7f7;
+    --color-background-active: #efefef;
+    --color-background-warning: #fff8e1;
+    --color-warning-text: var(--se-amber-ink);
+
+    --color-accent: var(--se-amber-dark);
+    --color-active-menu-item: #f2f2f2;
+    --color-link: var(--se-amber-ink);
+    --color-link-hover: #0a0a0a;
+    --color-text: #141414;
+    --color-contrast-text: #000000;
+    --color-text-aside: #5c5c5c;
+    --color-icon-background: #f2f2f2;
+    --color-icon-text: #0a0a0a;
+    --color-focus-outline: var(--se-amber-dark);
+
+    --color-ts-keyword: var(--se-amber-ink);
+    --color-ts-class: #000000;
+    --color-ts-method: var(--se-amber-ink);
+    --color-ts-function: var(--se-amber-ink);
+    --color-ts-property: #2b2b2b;
+    --color-ts-variable: #2b2b2b;
+    --color-ts-interface: #000000;
+    --color-ts-module: var(--se-amber-ink);
+
+    --se-surface: #fafafa;
+    --se-surface-elevated: #ffffff;
+    --se-code-bg: #f6f6f6;
+    --se-inline-code-bg: #efefef;
+    --se-border: #e4e4e4;
+    --se-border-strong: #c8c8c8;
+    --se-divider: #dedede;
+    --se-accent-soft: rgba(255, 179, 0, 0.14);
+    --se-accent-border: var(--se-amber-mid);
+  }
+}
+
+/* ==========================================================================
+   Base Layout & Typography
+   ========================================================================== */
+
+html {
+  font-size: 17px;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--se-amber);
+  color: #000000;
+}
+
+h1, h2, h3, h4, .title {
+  font-family: var(--font-family);
+  color: var(--color-contrast-text);
+}
+
+a {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Top Toolbar
+   ========================================================================== */
+
+.tsd-page-toolbar {
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--se-divider);
+}
+
+.tsd-page-toolbar .title {
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  color: var(--color-contrast-text) !important;
+}
+
+.tsd-page-toolbar .title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--se-amber);
+  vertical-align: middle;
+}
+
+#tsd-toolbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+#tsd-toolbar-links a {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0 0.7rem;
+  border-radius: 6px;
+  color: var(--color-text-aside);
+}
+
+#tsd-toolbar-links a:hover {
+  color: var(--color-contrast-text);
+  background-color: var(--color-background-active);
+}
+
+#tsd-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 6px;
+  border: 1px solid var(--se-border);
+  background-color: var(--se-surface);
+}
+
+#tsd-search-trigger:hover {
+  border-color: var(--se-accent-border);
+}
+
+/* Header Theme Switcher */
+.tsd-page-toolbar .tsd-toolbar-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.75rem 0 0.25rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.tsd-page-toolbar .tsd-toolbar-theme .settings-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-aside);
+  margin: 0;
+  padding: 0;
+}
+
+.tsd-page-toolbar .tsd-toolbar-theme select#tsd-theme {
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  height: 2rem;
+  padding: 0 0.6rem;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--se-border-strong);
+  background-color: var(--se-surface);
+  color: var(--color-contrast-text);
+  cursor: pointer;
+}
+
+.tsd-page-toolbar .tsd-toolbar-theme select#tsd-theme:hover,
+.tsd-page-toolbar .tsd-toolbar-theme select#tsd-theme:focus {
+  border-color: var(--se-accent-border);
+  outline: none;
+}
+
+@media (max-width: 769px) {
+  .tsd-page-toolbar .tsd-toolbar-theme .settings-label {
+    display: none;
+  }
+}
+
+/* Search Dialog */
+dialog#tsd-search {
+  border: 1px solid var(--se-border-strong);
+  border-radius: 8px;
+  background-color: var(--se-surface-elevated);
+}
+
+dialog#tsd-search::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+#tsd-search-input {
+  border-radius: 6px;
+  border: 1px solid var(--se-border-strong);
+  font-family: var(--font-family);
+}
+
+#tsd-search-input:focus {
+  border-color: var(--se-accent-border);
+  outline: none;
+}
+
+/* ==========================================================================
+   Page Title & Breadcrumbs
+   ========================================================================== */
+
+.tsd-page-title {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--se-divider);
+}
+
+.tsd-page-title h1 {
+  font-size: clamp(1.9rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--color-contrast-text);
+}
+
+.tsd-breadcrumb {
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-aside);
+}
+
+/* ==========================================================================
+   Category Sections & Solid Dividers (Main Content)
+   ========================================================================== */
+
+.tsd-panel-group {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--se-divider);
+}
+
+.tsd-page-title + .tsd-panel-group,
+.tsd-page-title + aside + .tsd-panel-group {
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Category Header Bar (Tutorials / Modules / Documents / Methods / etc.) */
+.tsd-panel-group > .tsd-accordion-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.95rem;
+  margin-bottom: 1.15rem;
+  border-radius: 6px;
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-border);
+  border-left: 3px solid var(--se-accent-border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tsd-panel-group > .tsd-accordion-summary:hover {
+  border-color: var(--se-border-strong);
+  border-left-color: var(--se-accent-border);
+}
+
+.tsd-panel-group > .tsd-accordion-summary h2 {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-contrast-text);
+}
+
+/* ==========================================================================
+   Overview Member Summary List (Tutorials / Modules / Documents)
+   ========================================================================== */
+
+dl.tsd-member-summaries {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-border);
+}
+
+dt.tsd-member-summary {
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.2rem;
+  border-top: 1px solid var(--se-border);
+  border-left: 2px solid transparent;
+  transition: border-color 0.15s ease, padding-left 0.15s ease;
+}
+
+dt.tsd-member-summary:first-of-type {
+  border-top: none;
+}
+
+dt.tsd-member-summary:hover {
+  border-left-color: var(--se-accent-border);
+  padding-left: 1.1rem;
+}
+
+.tsd-member-summary-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.tsd-member-summary-name a {
+  color: var(--color-contrast-text);
+}
+
+.tsd-member-summary-name a:hover {
+  color: var(--color-link);
+}
+
+dd.tsd-member-summary {
+  margin: 0;
+  padding: 0.15rem 0.9rem 0.85rem 2.35rem;
+  color: var(--color-text-aside);
+  font-size: 0.97rem;
+}
+
+dd.tsd-member-summary:empty {
+  padding-bottom: 0.45rem;
+}
+
+dd.tsd-member-summary p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Left Sidebar Navigation & Category Dividers
+   ========================================================================== */
+
+.site-menu {
+  padding-right: 0.5rem;
+}
+
+#tsd-sidebar-links {
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--se-divider);
+}
+
+.tsd-navigation > a {
+  font-weight: 700;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+}
+
+.tsd-navigation a {
+  border-radius: 6px;
+  padding: 0.34rem 0.65rem;
+  border-left: 2px solid transparent;
+}
+
+.tsd-navigation a:hover {
+  color: var(--color-contrast-text);
+  background-color: var(--color-background-active);
+  border-left-color: var(--se-accent-border);
+}
+
+.tsd-navigation a.current {
+  background-color: var(--se-accent-soft);
+  color: var(--color-contrast-text);
+  font-weight: 600;
+  border-left: 3px solid var(--se-accent-border);
+}
+
+/* Sidebar Top-Level Category Groups (Documents / Tutorials / Modules) — uniform divider width */
+#tsd-nav-container {
+  margin-left: 0;
+  padding-left: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#tsd-nav-container > li {
+  margin-left: 0;
+  padding: 0.7rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#tsd-nav-container > li > details {
+  margin-left: 0;
+}
+
+#tsd-nav-container > li + li {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--se-divider);
+}
+
+#tsd-nav-container > li > details > summary {
+  font-family: var(--font-family-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-link);
+  padding: 0.3rem 0.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: 5px;
+}
+
+#tsd-nav-container > li > details > summary:hover {
+  color: var(--color-contrast-text);
+  background-color: var(--color-background-active);
+}
+
+/* ==========================================================================
+   Right Sidebar ("On This Page" & Settings) Category Dividers
+   ========================================================================== */
+
+.tsd-navigation.settings,
+.tsd-page-navigation {
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-border);
+}
+
+.tsd-navigation.settings {
+  margin-bottom: 1.15rem;
+}
+
+.tsd-page-navigation > summary h3,
+.tsd-navigation.settings > summary h3 {
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-aside);
+}
+
+.tsd-page-navigation-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--se-divider);
+}
+
+.tsd-page-navigation-section:first-child {
+  margin-top: 0.4rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.tsd-page-navigation-section > summary {
+  font-family: var(--font-family-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-link);
+}
+
+/* ==========================================================================
+   API Member Cards & Index Panels
+   ========================================================================== */
+
+.tsd-panel {
+  border-radius: 8px;
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-border);
+  padding: 1.3rem 1.45rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.15s ease;
+}
+
+.tsd-panel:hover {
+  border-color: var(--se-border-strong);
+}
+
+.tsd-panel.tsd-index-panel {
+  border-top: 2px solid var(--se-accent-border);
+}
+
+.tsd-index-section + .tsd-index-section {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--se-divider);
+}
+
+.tsd-index-heading {
+  font-family: var(--font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--color-link);
+}
+
+.tsd-index-link {
+  padding: 0.28rem 0.5rem;
+  border-radius: 5px;
+}
+
+.tsd-index-link:hover {
+  background-color: var(--color-background-active);
+}
+
+/* Tags / Badges */
+.tsd-tag {
+  font-family: var(--font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--se-accent-soft);
+  border: 1px solid var(--se-accent-border);
+  color: var(--color-link);
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Larger, High-Readability Code Blocks, Signatures & Inline Code
+   ========================================================================== */
+
+.tsd-signature {
+  font-family: var(--font-family-mono);
+  font-size: 1.03rem;
+  line-height: 1.68;
+  background-color: var(--se-code-bg);
+  border: 1px solid var(--se-border-strong);
+  border-left: 3px solid var(--se-accent-border);
+  border-radius: 6px;
+  padding: 1.05rem 1.3rem;
+  overflow-x: auto;
+}
+
+pre {
+  background-color: var(--se-code-bg) !important;
+  border: 1px solid var(--se-border-strong);
+  border-left: 3px solid var(--se-accent-border);
+  border-radius: 6px;
+  padding: 1.4rem 1.55rem;
+  margin: 1.3rem 0;
+  overflow-x: auto;
+}
+
+pre code {
+  font-family: var(--font-family-mono);
+  font-size: 1.02rem;
+  line-height: 1.78;
+  letter-spacing: 0;
+  tab-size: 2;
+}
+
+pre > button {
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--se-border-strong);
+  background-color: var(--se-surface-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+pre > button:hover {
+  border-color: var(--se-amber);
+  background-color: var(--se-amber);
+  color: #000000;
+}
+
+code {
+  font-family: var(--font-family-mono);
+}
+
+:not(pre) > code {
+  font-size: 0.92em;
+  font-weight: 500;
+  padding: 0.16em 0.44em;
+  border-radius: 4px;
+  background-color: var(--se-inline-code-bg);
+  border: 1px solid var(--se-border);
+  color: var(--color-contrast-text);
+}
+
+/* ==========================================================================
+   Typography, Callouts & Tables
+   ========================================================================== */
+
+.tsd-typography h1,
+.tsd-typography h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--se-divider);
+}
+
+.tsd-typography h3 {
+  margin-top: 1.65rem;
+  color: var(--color-contrast-text);
+}
+
+.tsd-typography blockquote {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  border: 1px solid var(--se-border);
+  border-left: 3px solid var(--se-accent-border);
+  background-color: var(--se-surface);
+}
+
+.tsd-typography blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Constrain main column and prevent wide tables from overflowing */
+.col-content,
+.tsd-typography {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tsd-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.35rem 0;
+  border: 1px solid var(--se-border);
+  border-radius: 6px;
+  background-color: var(--se-surface);
+}
+
+.tsd-table-wrap > table {
+  width: 100%;
+  margin: 0;
+  border: none;
+}
+
+.tsd-typography table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--se-border);
+  background-color: var(--se-surface);
+  margin: 1.35rem 0;
+}
+
+.tsd-typography th {
+  font-family: var(--font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  text-align: left;
+  background-color: var(--color-background-active);
+  border: none;
+  border-bottom: 2px solid var(--se-border-strong);
+  padding: 0.65rem 0.85rem;
+  white-space: nowrap;
+}
+
+.tsd-typography td {
+  padding: 0.65rem 0.85rem;
+  border: none;
+  border-bottom: 1px solid var(--se-border);
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.tsd-typography td code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tsd-typography tr:last-child td {
+  border-bottom: none;
+}
+
+.tsd-typography tbody tr:hover {
+  background-color: var(--color-background-active);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--se-divider);
+  margin: 1.75rem 0;
+}
+
+/* ==========================================================================
+   Footer & Scrollbars
+   ========================================================================== */
+
+footer {
+  border-top: 1px solid var(--se-divider);
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--color-text-aside);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--se-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--se-amber);
+}

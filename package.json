@@ -1,6 +1,6 @@
 {
   "name": "se-tools",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "author": "reboot0-de",
   "keywords": [
     "streamelements",
@@ -8,22 +8,38 @@
     "custom-widgets",
     "se",
     "streaming",
-    "twitch",
-    "toolset"
+    "twitch"
   ],
   "license": "MIT",
   "repository": "https://github.com/reboot0-de/se-tools",
   "description": "A toolset designed to make developing StreamElements custom-widgets easier.",
+  "main": "./dist/se-tools.min.js",
+  "module": "./build.js",
+  "types": "./types/globals.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/globals.d.ts",
+      "import": "./build.js",
+      "default": "./dist/se-tools.min.js"
+    },
+    "./modules/*": "./modules/*",
+    "./dist/*": "./dist/*"
+  },
   "scripts": {
     "build": "webpack --mode=production",
-    "jsdoc": "./node_modules/.bin/jsdoc modules -c jsdoc/jsdoc.config.json -u jsdoc/tutorials -d docs -t jsdoc/template --readme README.md"
+    "build:modules": "webpack --mode=production --env modules-only",
+    "build:bundle": "webpack --mode=production --env bundle-only",
+    "docs": "typedoc && node -e \"require('fs').cpSync('typedoc/static/images', 'docs/images', { recursive: true })\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.2",
-    "@babel/preset-env": "^7.25.4",
-    "babel-loader": "^9.1.3",
-    "jsdoc": "^3.6.7",
-    "webpack": "^5.94.0",
-    "webpack-cli": "^5.1.4"
+    "@babel/core": "^8.1.8",
+    "@babel/preset-env": "^8.1.5",
+    "babel-loader": "^10.1.1",
+    "typedoc": "^0.28.20",
+    "typescript": "6.0.3",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3"
   }
 }

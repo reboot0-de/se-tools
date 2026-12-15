@@ -1,0 +1,222 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Twitch Chat Messages | Reboot0&#39;s Widget Tools v2</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for Reboot0's Widget Tools v2"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script defer src="../assets/custom.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Reboot0&#39;s Widget Tools v2</a>
+<div id="tsd-toolbar-links"><a href="index.html">Getting Started</a><a href="https://dev.streamelements.com/docs/widgets-old">Overlay Editor Docs</a><a href="https://dev.streamelements.com/docs/api-docs">SE API Docs</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">Twitch Chat Messages</a></li></ul></div>
+<div class="tsd-panel tsd-typography"><p>The <code>TwitchChatMessage</code> class is a helper wrapper designed to simplify working with Twitch chat messages in StreamElements widgets—handling roles, badges, commands, text matching, and message stats.</p>
+<p>In v2, <code>onChatMessage</code> passes the raw StreamElements message event so you can wrap it explicitly when needed:</p>
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onChatMessage</span><span class="hl-1">(</span><span class="hl-7">event</span><span class="hl-1">)</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-3">message</span><span class="hl-1"> </span><span class="hl-5">=</span><span class="hl-1"> </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-6">TwitchChatMessage</span><span class="hl-1">(event);</span><br/><span class="hl-1">  console.</span><span class="hl-6">log</span><span class="hl-1">(message.</span><span class="hl-6">getDisplayName</span><span class="hl-1">(), message.</span><span class="hl-6">getText</span><span class="hl-1">());</span><br/><span class="hl-1">  console.</span><span class="hl-6">log</span><span class="hl-1">(message.</span><span class="hl-6">isBroadcaster</span><span class="hl-1">());</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h1 id="core-getters" class="tsd-anchor-link">Core Getters<a href="#core-getters" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Return Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getUsername()</code></td>
+<td><code>string</code></td>
+<td>Lowercase login name (<code>nick</code>) of the sender — best for comparisons and blocklists</td>
+</tr>
+<tr>
+<td><code>getDisplayName()</code></td>
+<td><code>string</code></td>
+<td>Capitalized/localized display name of the sender — best for rendering</td>
+</tr>
+<tr>
+<td><code>getUserId()</code></td>
+<td><code>string</code></td>
+<td>Unique Twitch user ID of the sender</td>
+</tr>
+<tr>
+<td><code>getMessageId()</code></td>
+<td><code>string</code></td>
+<td>Unique ID of the message (useful for handling <code>onDeleteMessage</code>)</td>
+</tr>
+<tr>
+<td><code>getChannel()</code></td>
+<td><code>string</code></td>
+<td>Channel name where the message was sent</td>
+</tr>
+<tr>
+<td><code>getRoomId()</code></td>
+<td><code>string | undefined</code></td>
+<td>Twitch room ID (<code>room-id</code> tag)</td>
+</tr>
+<tr>
+<td><code>getText()</code></td>
+<td><code>string</code></td>
+<td>Plain-text content of the message (whitespace normalized)</td>
+</tr>
+<tr>
+<td><code>getRenderedText()</code></td>
+<td><code>string</code></td>
+<td>Pre-rendered HTML string including Twitch emotes and cheermotes</td>
+</tr>
+<tr>
+<td><code>getEmotes()</code></td>
+<td><code>Emotes</code></td>
+<td>Array of emote objects used in the message</td>
+</tr>
+<tr>
+<td><code>getWordList()</code></td>
+<td><code>string[]</code></td>
+<td>Array of words in the message</td>
+</tr>
+<tr>
+<td><code>getDisplayColor()</code></td>
+<td><code>string</code></td>
+<td>Sender's chat color, or a random 6-digit hex color fallback</td>
+</tr>
+<tr>
+<td><code>getTimestamp()</code></td>
+<td><code>Date</code></td>
+<td><code>Date</code> instance representing when the message was sent</td>
+</tr>
+<tr>
+<td><code>getBadges()</code></td>
+<td><code>Badges</code></td>
+<td>Array of badge objects displayed on the message</td>
+</tr>
+<tr>
+<td><code>getBadgeInfo()</code></td>
+<td><code>string</code></td>
+<td>Raw <code>badge-info</code> IRC tag string (e.g., <code>&quot;subscriber/35&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>getBadgesAsHTML(className)</code></td>
+<td><code>string[]</code></td>
+<td>Array of escaped <code>&lt;img&gt;</code> strings for each badge</td>
+</tr>
+<tr>
+<td><code>getCustomRewardId()</code></td>
+<td><code>string | null</code></td>
+<td>Twitch Channel Points custom reward ID, or <code>null</code> if not a redemption</td>
+</tr>
+<tr>
+<td><code>getRoles()</code></td>
+<td><code>object</code></td>
+<td>Object with boolean flags (<code>broadcaster</code>, <code>leadModerator</code>, <code>moderator</code>, <code>vip</code>, <code>subscriber</code>, <code>bot</code>, <code>staff</code>)</td>
+</tr>
+<tr>
+<td><code>getRawEvent()</code></td>
+<td><code>any</code></td>
+<td>Unprocessed StreamElements message event object</td>
+</tr>
+<tr>
+<td><code>getTags()</code> / <code>getTag(key)</code></td>
+<td><code>object</code> / <code>any</code></td>
+<td>Raw IRC tag object or an individual tag value</td>
+</tr>
+<tr>
+<td><code>hasTag(key)</code> / <code>hasBoolTag(key)</code></td>
+<td><code>boolean</code></td>
+<td>Check whether a tag exists or a Twitch <code>&quot;0&quot;</code>/<code>&quot;1&quot;</code> boolean tag is enabled</td>
+</tr>
+</tbody>
+</table>
+<h1 id="text-operations" class="tsd-anchor-link">Text Operations<a href="#text-operations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Use <code>getText()</code> for plain text or <code>getRenderedText()</code> when you want StreamElements' pre-rendered HTML with emotes.</p>
+<p>To inspect message contents, use <code>contains(text, caseSensitive)</code> for simple text searches or <code>containsRegex(regex)</code> for regular expressions:</p>
+<pre><code class="javascript"><span class="hl-0">// Assuming message text is: &quot;haHAA you&#39;re so funny&quot;</span><br/><br/><span class="hl-0">// Case-insensitive match (default) -&gt; true</span><br/><span class="hl-1">message.</span><span class="hl-6">contains</span><span class="hl-1">(</span><span class="hl-4">&quot;haha&quot;</span><span class="hl-1">);</span><br/><br/><span class="hl-0">// Case-sensitive match -&gt; true for &quot;haHAA&quot;, false for &quot;haha&quot;</span><br/><span class="hl-1">message.</span><span class="hl-6">contains</span><span class="hl-1">(</span><span class="hl-4">&quot;haHAA&quot;</span><span class="hl-1">, </span><span class="hl-3">true</span><span class="hl-1">);</span><br/><br/><span class="hl-0">// Regular expression match -&gt; true (matches &quot;funny&quot;)</span><br/><span class="hl-1">message.</span><span class="hl-6">containsRegex</span><span class="hl-1">(</span><span class="hl-4">/</span><span class="hl-5">\b</span><span class="hl-4">f</span><span class="hl-3">[a-z]</span><span class="hl-5">+\b</span><span class="hl-4">/</span><span class="hl-5">i</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+<h1 id="chat-commands" class="tsd-anchor-link">Chat Commands<a href="#chat-commands" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Use <code>isCommand(cmdName, cmdPrefix)</code> and <code>getCommandArgs(cmdPrefix)</code> to detect and parse commands:</p>
+<ul>
+<li><code>isCommand()</code> with no arguments returns <code>true</code> for any command starting with <code>!</code> (or your custom <code>cmdPrefix</code>).</li>
+<li><code>isCommand(&quot;so&quot;)</code> matches <code>!so</code> (or <code>!SO</code>) as an exact command word—it will <strong>not</strong> falsely match <code>!song</code>.</li>
+<li><code>getCommandArgs(cmdPrefix)</code> returns <code>{ command, args }</code> (without the prefix), or <code>null</code> if the message is not a command. Arguments preserve <code>@mentions</code>, URLs, punctuation, and Unicode characters.</li>
+</ul>
+<pre><code class="javascript"><span class="hl-0">// Message: &quot;!so @reboot0 check out https://twitch.tv/reboot0&quot;</span><br/><span class="hl-1">message.</span><span class="hl-6">isCommand</span><span class="hl-1">();        </span><span class="hl-0">// true</span><br/><span class="hl-1">message.</span><span class="hl-6">isCommand</span><span class="hl-1">(</span><span class="hl-4">&quot;so&quot;</span><span class="hl-1">);    </span><span class="hl-0">// true</span><br/><span class="hl-1">message.</span><span class="hl-6">isCommand</span><span class="hl-1">(</span><span class="hl-4">&quot;!so&quot;</span><span class="hl-1">);   </span><span class="hl-0">// true</span><br/><span class="hl-1">message.</span><span class="hl-6">isCommand</span><span class="hl-1">(</span><span class="hl-4">&quot;song&quot;</span><span class="hl-1">);  </span><span class="hl-0">// false</span><br/><br/><span class="hl-1">message.</span><span class="hl-6">getCommandArgs</span><span class="hl-1">();</span><br/><span class="hl-0">// { command: &quot;so&quot;, args: [&quot;@reboot0&quot;, &quot;check&quot;, &quot;out&quot;, &quot;https://twitch.tv/reboot0&quot;] }</span><br/><br/><span class="hl-0">// Custom command prefix (e.g. &quot;?ping 123&quot;)</span><br/><span class="hl-1">message.</span><span class="hl-6">isCommand</span><span class="hl-1">(</span><span class="hl-4">&quot;ping&quot;</span><span class="hl-1">, </span><span class="hl-4">&quot;?&quot;</span><span class="hl-1">); </span><span class="hl-0">// true</span><br/><span class="hl-1">message.</span><span class="hl-6">getCommandArgs</span><span class="hl-1">(</span><span class="hl-4">&quot;?&quot;</span><span class="hl-1">);    </span><span class="hl-0">// { command: &quot;ping&quot;, args: [&quot;123&quot;] }</span>
+</code><button type="button">Copy</button></pre>
+
+<h1 id="roles-message-flags" class="tsd-anchor-link">Roles &amp; Message Flags<a href="#roles-message-flags" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Direct boolean checks are provided for Twitch roles and message flags:</p>
+<ul>
+<li><code>isBroadcaster()</code> — channel owner</li>
+<li><code>isLeadModerator()</code> — channel lead moderator</li>
+<li><code>isModerator()</code> — moderator (includes lead moderators)</li>
+<li><code>isVIP()</code> — channel VIP</li>
+<li><code>isSubscriber()</code> — active channel subscriber</li>
+<li><code>isBot()</code> — user has the Twitch bot badge</li>
+<li><code>isAction()</code> — <code>/me</code> action message</li>
+<li><code>isCustomReward()</code> — Twitch Channel Points redemption (<code>message.getCustomRewardId()</code> returns the reward ID)</li>
+<li><code>isFirstTimeChatter()</code> — sender's first message in the channel</li>
+<li><code>isReply()</code> — message is a reply to another chat message</li>
+<li><code>isSharedChatMessage()</code> — message originated during a shared chat session</li>
+</ul>
+<h1 id="badges" class="tsd-anchor-link">Badges<a href="#badges" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Use the badge helpers to inspect displayed badges or render them directly into your chat widget:</p>
+<ul>
+<li><code>hasBadge(badgeType)</code> / <code>hasBadgeRegex(badgeRegex)</code></li>
+<li><code>hasPrimeBadge()</code> / <code>hasFoundersBadge()</code> / <code>hasTurboBadge()</code></li>
+<li><code>getTierBadge()</code> — returns <code>1</code>, <code>2</code>, <code>3</code>, or <code>0</code> (Prime and Founder subs count as tier 1)</li>
+<li><code>getMonthsSubscribed()</code> — total subscribed months from <code>badge-info</code> (supports both <code>subscriber</code> and <code>founder</code>)</li>
+<li><code>getBitsBadge()</code> — displayed bits badge milestone level</li>
+<li><code>getGiftsBadge()</code> — displayed sub-gifter badge milestone level</li>
+<li><code>getBadgesAsHTML(className = 'twitch-chat-badge')</code> — array of escaped HTML <code>&lt;img&gt;</code> tags with <code>data-badge-type</code></li>
+</ul>
+<pre><code class="javascript"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-3">badgeMarkup</span><span class="hl-1"> </span><span class="hl-5">=</span><span class="hl-1"> message.</span><span class="hl-6">getBadgesAsHTML</span><span class="hl-1">(</span><span class="hl-4">&quot;chat-badge&quot;</span><span class="hl-1">).</span><span class="hl-6">join</span><span class="hl-1">(</span><span class="hl-4">&quot;&quot;</span><span class="hl-1">);</span><br/><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setHTML</span><span class="hl-1">(</span><span class="hl-4">&quot;#latestBadges&quot;</span><span class="hl-1">, badgeMarkup);</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Keep in mind that badge milestones only reflect badges the user has chosen to display in chat.</p>
+<h1 id="stats" class="tsd-anchor-link">Stats<a href="#stats" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><code>message.getStats()</code> returns message statistics useful for spam filtering:</p>
+<pre><code class="javascript"><span class="hl-0">// Example message: &quot;PogChamp WOW PogChamp WOW&quot; (with 2 Twitch emotes)</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-3">stats</span><span class="hl-1"> </span><span class="hl-5">=</span><span class="hl-1"> message.</span><span class="hl-6">getStats</span><span class="hl-1">();</span><br/><span class="hl-0">/*</span><br/><span class="hl-0">{</span><br/><span class="hl-0">  wordCount: 4,</span><br/><span class="hl-0">  emoteCount: 2,</span><br/><span class="hl-0">  emotePercentage: 50,</span><br/><span class="hl-0">  capsCount: 10,</span><br/><span class="hl-0">  capsPercentage: 45.45454545454545,</span><br/><span class="hl-0">  specialCharsCount: 0,</span><br/><span class="hl-0">  specialCharsPercentage: 0</span><br/><span class="hl-0">}</span><br/><span class="hl-0">*/</span><br/><br/><span class="hl-5">if</span><span class="hl-1"> (stats.emotePercentage </span><span class="hl-5">&gt;</span><span class="hl-1"> </span><span class="hl-3">75</span><span class="hl-1">) { console.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-4">&quot;Stop spamming emotes&quot;</span><span class="hl-1">); }</span><br/><span class="hl-5">else</span><span class="hl-1"> </span><span class="hl-5">if</span><span class="hl-1"> (stats.capsPercentage </span><span class="hl-5">&gt;</span><span class="hl-1"> </span><span class="hl-3">75</span><span class="hl-1">) { console.</span><span class="hl-6">log</span><span class="hl-1">(</span><span class="hl-4">&quot;Stop spamming caps&quot;</span><span class="hl-1">); }</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Percentages range from <code>0</code> (0%) to <code>100</code> (100%), and whitespace characters are excluded from character percentage calculations.</p>
+<h1 id="message-deletion" class="tsd-anchor-link">Message Deletion<a href="#message-deletion" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Store <code>message.getMessageId()</code> and <code>message.getUserId()</code> as data attributes on rendered messages so you can hide them when <code>onDeleteMessage</code> or <code>onDeleteMessages</code> triggers:</p>
+<pre><code class="html"><span class="hl-1">&lt;</span><span class="hl-2">div</span><span class="hl-1"> </span><span class="hl-3">class</span><span class="hl-1">=</span><span class="hl-4">&quot;message&quot;</span><span class="hl-1"> </span><span class="hl-3">data-msg-id</span><span class="hl-1">=</span><span class="hl-4">&quot;myMessageId&quot;</span><span class="hl-1"> </span><span class="hl-3">data-user-id</span><span class="hl-1">=</span><span class="hl-4">&quot;myUserId&quot;</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  </span><span class="hl-0">&lt;!-- Message markup --&gt;</span><br/><span class="hl-1">&lt;/</span><span class="hl-2">div</span><span class="hl-1">&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="javascript"><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onDeleteMessage</span><span class="hl-1">({ </span><span class="hl-7">msgId</span><span class="hl-1"> })</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setCSSProp</span><span class="hl-1">(</span><span class="hl-4">`.message[data-msg-id=&quot;${</span><span class="hl-1">msgId</span><span class="hl-4">}&quot;]`</span><span class="hl-1">, </span><span class="hl-4">&quot;display&quot;</span><span class="hl-1">, </span><span class="hl-4">&quot;none&quot;</span><span class="hl-1">);</span><br/><span class="hl-1">}</span><br/><br/><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-6">onDeleteMessages</span><span class="hl-1">({ </span><span class="hl-7">userId</span><span class="hl-1"> })</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-3">DOM</span><span class="hl-1">.</span><span class="hl-6">setCSSProp</span><span class="hl-1">(</span><span class="hl-4">`.message[data-user-id=&quot;${</span><span class="hl-1">userId</span><span class="hl-4">}&quot;]`</span><span class="hl-1">, </span><span class="hl-4">&quot;display&quot;</span><span class="hl-1">, </span><span class="hl-4">&quot;none&quot;</span><span class="hl-1">);</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h1 id="username-helpers" class="tsd-anchor-link">Username Helpers<a href="#username-helpers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>All username helpers compare against <code>getUsername()</code> (the lowercase login <code>nick</code>):</p>
+<ul>
+<li><code>usernameOnList(list)</code> — case-insensitive match against an array of usernames</li>
+<li><code>hasUsername(name)</code> — case-insensitive exact username check</li>
+<li><code>hasUserId(id)</code> — exact user ID check</li>
+<li><code>usernameContains(text, caseSensitive)</code> / <code>usernameContainsRegex(regex)</code></li>
+</ul>
+<pre><code class="javascript"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-3">ignoredBots</span><span class="hl-1"> </span><span class="hl-5">=</span><span class="hl-1"> [</span><span class="hl-4">&quot;Nightbot&quot;</span><span class="hl-1">, </span><span class="hl-4">&quot;StreamElements&quot;</span><span class="hl-1">, </span><span class="hl-4">&quot;Moobot&quot;</span><span class="hl-1">];</span><br/><span class="hl-5">if</span><span class="hl-1"> (message.</span><span class="hl-6">usernameOnList</span><span class="hl-1">(ignoredBots))</span><br/><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-5">return</span><span class="hl-1">;</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#core-getters"><span>Core <wbr/>Getters</span></a><a href="#text-operations"><span>Text <wbr/>Operations</span></a><a href="#chat-commands"><span>Chat <wbr/>Commands</span></a><a href="#roles-message-flags"><span>Roles &amp; <wbr/>Message <wbr/>Flags</span></a><a href="#badges"><span>Badges</span></a><a href="#stats"><span>Stats</span></a><a href="#message-deletion"><span>Message <wbr/>Deletion</span></a><a href="#username-helpers"><span>Username <wbr/>Helpers</span></a></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="index.html" class="tsd-nav-link">Getting Started</a><a href="https://dev.streamelements.com/docs/widgets-old" class="tsd-nav-link">Overlay Editor Docs</a><a href="https://dev.streamelements.com/docs/api-docs" class="tsd-nav-link">SE API Docs</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">Reboot0&#39;s Widget Tools v2</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
