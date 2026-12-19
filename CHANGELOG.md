@@ -16,6 +16,7 @@ In v2, events are split into a **StreamElements core dispatcher** (`modules/Even
 |---|---|---|
 | `window.Events` *(SE + Twitch combined)* | `window.Events` *(SE core)* + `window.TwitchEvents` *(Twitch plugin)* | Twitch-specific options like `disableSenderCorrection()` moved to `window.TwitchEvents`; debug mode & listener lifecycle remain on `window.Events` |
 | *(internal only)* | `window.TwitchChatMessage` | Now exposed globally for explicit instantiation |
+| *(new)* | `window.ECH0Events` | ECH0 / OBS custom event provider (`modules/ECH0/Events.mjs` → `dist/ECH0/Events.min.js`) |
 | *(new)* | `window.Core` | Houses `funcExists` and `callFunc` (moved from `Utils`) |
 | `modules/Events.js` | `modules/Events.mjs` + `modules/twitch/Events.mjs` | Emitted as `dist/Events.min.js` and `dist/twitch/Events.min.js` |
 | `modules/ChatMessage.js` | `modules/twitch/ChatMessage.mjs` | Emitted as `dist/twitch/ChatMessage.min.js` |
@@ -93,8 +94,9 @@ function onChatMessage(event)
 }
 ```
 
-#### New event handler
+#### New event handlers
 - Added **`onStoreRedemption(data)`** for StreamElements store redemptions.
+- Added **`onECH0(name, data)`** (via `ECH0Events`) for ECH0 / OBS custom events (`obs-message` → `obsCustomEvent`), with `data` automatically parsed from JSON strings.
 
 ---
 
@@ -195,6 +197,6 @@ DOM.setCSS("#box", { color: "red", fontSize: "16px" });
 ### 7. Build, Browser Support & Tooling
 
 - **Minimum browser target**: Updated Babel target to **Chromium 103+** (compatible with OBS Studio 30+ Browser Source and all modern browsers).
-- **Modular builds**: `npm run build` now outputs both the combined `dist/se-tools.min.js` and standalone per-module bundles (`dist/Core.min.js`, `dist/DOM.min.js`, `dist/Events.min.js`, `dist/Queue.min.js`, `dist/Utils.min.js`, `dist/twitch/Events.min.js`, `dist/twitch/ChatMessage.min.js`).
+- **Modular builds**: `npm run build` now outputs both the combined `dist/se-tools.min.js` and standalone per-module bundles (`dist/Core.min.js`, `dist/DOM.min.js`, `dist/Events.min.js`, `dist/Queue.min.js`, `dist/Utils.min.js`, `dist/twitch/Events.min.js`, `dist/twitch/ChatMessage.min.js`, `dist/ECH0/Events.min.js`).
 - **CDN hosting (jsDelivr)**: Releases tagged on GitHub (`v2.x.x`) are served automatically via jsDelivr (`https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/se-tools.min.js`) without manual hosting.
 - **Documentation**: Migrated from JSDoc to **TypeDoc** (`npm run docs`).

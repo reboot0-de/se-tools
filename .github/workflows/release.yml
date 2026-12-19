@@ -21,6 +21,7 @@ jobs:
           test -f dist/se-tools.min.js
           test -f dist/Events.min.js
           test -f dist/twitch/Events.min.js
+          test -f dist/ECH0/Events.min.js
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -59,7 +60,7 @@ jobs:
           <script defer src="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${VERSION}/dist/se-tools.min.js"></script>
           \`\`\`
 
-          Standalone modules are also served under \`dist/\` (for example \`dist/DOM.min.js\`, \`dist/Events.min.js\`, \`dist/twitch/Events.min.js\`, \`dist/twitch/ChatMessage.min.js\`).
+          Standalone modules are also served under \`dist/\` (for example \`dist/DOM.min.js\`, \`dist/Events.min.js\`, \`dist/twitch/Events.min.js\`, \`dist/twitch/ChatMessage.min.js\`, \`dist/ECH0/Events.min.js\`).
           EOF
 
           gh release create "$TAG" dist/se-tools.min.js \

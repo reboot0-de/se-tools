@@ -1,25 +1,25 @@
 ---
 title: Event Handling
 group: Tutorials
-summary: Handle StreamElements and Twitch events with plug-and-play providers and zero boilerplate.
+summary: Handle StreamElements, Twitch, and ECH0 events with plug-and-play providers and zero boilerplate.
 ---
 
 Event handling in **se-tools v2** is split into two plug-and-play layers:
 
 1. **StreamElements Base Events (`modules/Events.mjs` / `dist/Events.min.js` → `window.Events`)** — the central event dispatcher that manages the single `onWidgetLoad`, `onSessionUpdate`, and `onEventReceived` listeners and dispatches platform-agnostic StreamElements events (`onTip`, `onBotCounter`, `onWidgetButton`, `onKVStoreUpdate`, `onEventSkip`, `onToggleSound`, `onStoreRedemption`).
-2. **Platform Provider Plugins (e.g., `modules/twitch/Events.mjs` / `dist/twitch/Events.min.js` → `window.TwitchEvents`)** — modular plugins for platform-specific events (like Twitch subscriptions, cheers, follows, raids, and chat messages).
+2. **Platform & Integration Provider Plugins (`modules/twitch/Events.mjs` → `window.TwitchEvents`, `modules/ECH0/Events.mjs` → `window.ECH0Events`)** — modular plugins for platform-specific and custom events (like Twitch subscriptions, cheers, follows, raids, chat messages, and ECH0 messages).
 
 # Plug-and-Play Loading (Initialized Only Once)
 
 You never need to manually wire providers together or worry about duplicate listeners:
 
-- **Combined bundle (`dist/se-tools.min.js`)**: Automatically loads `window.Events` and registers `window.TwitchEvents`.
-- **StreamElements-only (`dist/Events.min.js`)**: Loads only the StreamElements base events without any Twitch-specific code.
-- **Provider standalone (`dist/twitch/Events.min.js`, or any future provider such as YouTube/Kick)**: Importing or loading a provider **automatically loads and initializes the StreamElements base `Events` dispatcher on `window.Events` — and guarantees it is initialized only once**.
-- **Multiple scripts in any order**: If you load `dist/Events.min.js` alongside `dist/twitch/Events.min.js` (or multiple providers for multistreaming), whichever script runs first creates the single `window.Events` singleton and every subsequent provider attaches to that same instance—preventing duplicate `window` listeners and `SE_API.resumeQueue()` conflicts.
+- **Combined bundle (`dist/se-tools.min.js`)**: Automatically loads `window.Events` and registers `window.TwitchEvents` and `window.ECH0Events`.
+- **StreamElements-only (`dist/Events.min.js`)**: Loads only the StreamElements base events without any provider-specific code.
+- **Provider standalone (`dist/twitch/Events.min.js`, `dist/ECH0/Events.min.js`, or any future provider such as YouTube/Kick)**: Importing or loading a provider **automatically loads and initializes the StreamElements base `Events` dispatcher on `window.Events` — and guarantees it is initialized only once**.
+- **Multiple scripts in any order**: If you load `dist/Events.min.js` alongside `dist/twitch/Events.min.js` and/or `dist/ECH0/Events.min.js`, whichever script runs first creates the single `window.Events` singleton and every subsequent provider attaches to that same instance—preventing duplicate `window` listeners and `SE_API.resumeQueue()` conflicts.
 
 ```html
-<!-- Option 1: All-in-one bundle -->
+<!-- Option 1: All-in-one bundle (SE + Twitch + ECH0 + DOM + Queue + Utils + Core) -->
 <script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/se-tools.min.js"></script>
 
 <!-- Option 2: StreamElements base events only -->
@@ -27,6 +27,9 @@ You never need to manually wire providers together or worry about duplicate list
 
 <!-- Option 3: Twitch provider standalone (automatically loads SE base events once) -->
 <script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/twitch/Events.min.js"></script>
+
+<!-- Option 4: ECH0 events standalone (automatically loads SE base events once) -->
+<script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/ECH0/Events.min.js"></script>
 ```
 
 # Listening For Events
@@ -260,6 +263,30 @@ function onDeleteMessages(data)
 }
 ```
 
+## ECH0 Provider Events (window.ECH0Events)
+
+Available when `ECH0/Events.min.js` or `se-tools.min.js` is loaded.
+
+### onECH0
+Bridges `postMessage` payloads from StreamElements overlays into custom window events, automatically parses any JSON object string in `event.detail.data` (defaulting to `{}` when empty), and passes `(name, data)` directly to `onECH0`:
+
+```javascript
+function onECH0(name, data)
+{
+  if (name === "update-theme")
+  {
+    if (data.theme)
+    {
+      setTheme(data.theme);
+    }
+    if (data.background)
+    {
+      setBackground(data.background);
+    }
+  }
+}
+```
+
 # Destructuring Parameters
 
 You can use JavaScript destructuring ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)) to pull out only the fields you need:
@@ -304,5 +331,5 @@ window.Events.register(customProvider);
 
 - **Debug logging**: Call `window.Events.debugEvents()` (or `window.Events.debugEvents(false)` to disable) to log all incoming raw event payloads to the console.
 - **Dynamic handler refresh**: Call `window.Events.refresh()` if you attach new `window.on<EventName>` functions dynamically after page load.
-- **Unregistering listeners / providers**: Call `unregisterOnWidgetLoad()`, `unregisterOnSessionUpdate()`, `unregisterOnEventReceived()`, or `unregister("twitch")` on `window.Events` to detach listeners dynamically.
+- **Unregistering listeners / providers**: Call `unregisterOnWidgetLoad()`, `unregisterOnSessionUpdate()`, `unregisterOnEventReceived()`, `unregister("twitch")`, or `unregister("ech0")` on `window.Events` to detach listeners dynamically.
 - **Sender correction (Twitch)**: Emulated events in the Overlay Editor sometimes populate `sender` on non-gift subscriptions. `TwitchEvents` corrects this automatically for test events. To disable it, call `window.TwitchEvents.disableSenderCorrection()` inside `onWidgetLoad`.

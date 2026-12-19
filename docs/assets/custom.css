@@ -55,7 +55,7 @@
   --se-surface: #121212;
   --se-surface-elevated: #171717;
   --se-code-bg: #000000;
-  --se-inline-code-bg: #1b1b1b;
+  --se-inline-code-bg: #2f2f2f;
   --se-border: #262626;
   --se-border-strong: #3a3a3a;
   --se-divider: #2a2a2a;
@@ -94,7 +94,7 @@
   --se-surface: #fafafa;
   --se-surface-elevated: #ffffff;
   --se-code-bg: #f6f6f6;
-  --se-inline-code-bg: #efefef;
+  --se-inline-code-bg: #e0e0e0;
   --se-border: #e4e4e4;
   --se-border-strong: #c8c8c8;
   --se-divider: #dedede;
@@ -134,7 +134,7 @@
     --se-surface: #121212;
     --se-surface-elevated: #171717;
     --se-code-bg: #000000;
-    --se-inline-code-bg: #1b1b1b;
+    --se-inline-code-bg: #2f2f2f;
     --se-border: #262626;
     --se-border-strong: #3a3a3a;
     --se-divider: #2a2a2a;
@@ -174,7 +174,7 @@
     --se-surface: #fafafa;
     --se-surface-elevated: #ffffff;
     --se-code-bg: #f6f6f6;
-    --se-inline-code-bg: #efefef;
+    --se-inline-code-bg: #e0e0e0;
     --se-border: #e4e4e4;
     --se-border-strong: #c8c8c8;
     --se-divider: #dedede;
@@ -196,7 +196,7 @@ body {
   font-size: 1rem;
   background-color: var(--color-background);
   color: var(--color-text);
-  line-height: 1.75;
+  line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -737,16 +737,38 @@ code {
 :not(pre) > code {
   font-size: 0.92em;
   font-weight: 500;
-  padding: 0.16em 0.44em;
+  padding: 0.16em 0.46em;
   border-radius: 4px;
   background-color: var(--se-inline-code-bg);
-  border: 1px solid var(--se-border);
+  border: 1px solid var(--se-border-strong);
   color: var(--color-contrast-text);
 }
 
 /* ==========================================================================
    Typography, Callouts & Tables
    ========================================================================== */
+
+.tsd-typography {
+  line-height: 1.85;
+}
+
+.tsd-typography p {
+  margin: 1.15rem 0;
+}
+
+.tsd-typography ul,
+.tsd-typography ol {
+  margin: 1.35rem 0;
+}
+
+.tsd-typography li + li {
+  margin-top: 0.65rem;
+}
+
+.tsd-typography li > ul,
+.tsd-typography li > ol {
+  margin: 0.6rem 0 0.25rem;
+}
 
 .tsd-typography h1,
 .tsd-typography h2 {

@@ -6,6 +6,7 @@ import Utils  from './modules/Utils.mjs';
 
 import TwitchEvents      from './modules/twitch/Events.mjs';
 import TwitchChatMessage from './modules/twitch/ChatMessage.mjs';
+import ECH0Events        from './modules/ECH0/Events.mjs';
 
 export {
   Core,
@@ -15,4 +16,5 @@ export {
   Utils,
   TwitchEvents,
   TwitchChatMessage,
+  ECH0Events,
 };

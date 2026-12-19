@@ -29,17 +29,17 @@
     "build": "webpack --mode=production",
     "build:modules": "webpack --mode=production --env modules-only",
     "build:bundle": "webpack --mode=production --env bundle-only",
-    "docs": "typedoc && node -e \"require('fs').cpSync('typedoc/static/images', 'docs/images', { recursive: true })\"",
+    "docs": "typedoc && node typedoc/postbuild.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.8",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "babel-loader": "^10.1.1",
     "typedoc": "^0.28.20",
     "typescript": "6.0.3",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   }
 }

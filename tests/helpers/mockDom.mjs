@@ -243,12 +243,16 @@ export function createMockWindow()
     {
       listeners.get(type)?.delete(fn);
     },
-    dispatchEvent(type, payload)
+    dispatchEvent(typeOrEvent, payload)
     {
+      const isEventObj = typeof typeOrEvent === 'object' && typeOrEvent !== null && typeof typeOrEvent.type === 'string';
+      const type = isEventObj ? typeOrEvent.type : typeOrEvent;
+      const eventArg = isEventObj ? typeOrEvent : payload;
       for (const fn of [...(listeners.get(type) ?? [])])
       {
-        fn(payload);
+        fn(eventArg);
       }
+      return true;
     },
     getListenerCount(type)
     {

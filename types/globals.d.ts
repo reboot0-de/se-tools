@@ -5,6 +5,7 @@ import type Queue from '../modules/Queue.mjs';
 import type Utils from '../modules/Utils.mjs';
 import type TwitchChatMessage from '../modules/twitch/ChatMessage.mjs';
 import type TwitchEvents from '../modules/twitch/Events.mjs';
+import type ECH0Events from '../modules/ECH0/Events.mjs';
 
 export {};
 
@@ -17,6 +18,7 @@ declare global {
     Utils?: typeof Utils;
     TwitchEvents?: TwitchEvents;
     TwitchChatMessage?: typeof TwitchChatMessage;
+    ECH0Events?: ECH0Events;
     SE_API?: {
       resumeQueue: () => void;
     };

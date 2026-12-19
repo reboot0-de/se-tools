@@ -93,6 +93,11 @@ export class Events
       this.preflightEventListeners(provider.events);
     }
 
+    if (typeof provider.onRegister === 'function')
+    {
+      provider.onRegister(this);
+    }
+
     this.registerOnEventReceived();
     return true;
   }
@@ -108,8 +113,14 @@ export class Events
     const name = typeof providerOrName === 'string' ? providerOrName : providerOrName?.name;
     if (!name || !this.providers.has(name)) { return false; }
 
+    const provider = this.providers.get(name);
     this.providers.delete(name);
     this.#rebuildExpectedEvents();
+
+    if (provider && typeof provider.onUnregister === 'function')
+    {
+      provider.onUnregister(this);
+    }
 
     if (!this.expectsEvents())
     {
@@ -153,6 +164,14 @@ export class Events
 
     if (this.expectsEvents()) { this.registerOnEventReceived(); }
     else { this.unregisterOnEventReceived(); }
+
+    for (const provider of this.providers.values())
+    {
+      if (typeof provider.onRefresh === 'function')
+      {
+        provider.onRefresh(this);
+      }
+    }
   }
 
   /**
@@ -185,7 +204,7 @@ export class Events
     {
       if (Core.funcExists(`on${name}`))
       {
-        if (!this.expectsEventListener(listener))
+        if (listener && !this.expectsEventListener(listener))
         {
           this.expectedEventListeners.push(listener);
         }
@@ -204,7 +223,7 @@ export class Events
    */
   expectsEvents()
   {
-    return this.expectedEventNames.length > 0 || this.expectsEventReceived;
+    return this.expectedEventListeners.length > 0 || this.expectsEventReceived;
   }
 
   /**
@@ -526,9 +545,12 @@ export default Events;
 /**
  * Contract for plug-and-play platform event providers registered with {@link Events}.
  * @typedef {object} EventProvider
- * @property {string} name - Unique provider identifier (e.g., `'twitch'`, `'youtube'`).
- * @property {Record<string, string>} events - Map of event names (without `on` prefix) to StreamElements listener keys.
- * @property {(listener: string, event: any, manager: Events) => boolean} handle - Dispatches matching events and returns `true` if handled.
+ * @property {string} name - Unique provider identifier (e.g., `'twitch'`, `'ech0'`).
+ * @property {Record<string, string>} events - Map of event names (without `on` prefix) to StreamElements listener keys (or `''` for custom window events).
+ * @property {(listener: string, event: any, manager: Events) => boolean} [handle] - Dispatches matching `onEventReceived` events and returns `true` if handled.
+ * @property {(manager: Events) => void} [onRegister] - Optional hook invoked when the provider is registered with {@link Events}.
+ * @property {(manager: Events) => void} [onUnregister] - Optional hook invoked when the provider is unregistered from {@link Events}.
+ * @property {(manager: Events) => void} [onRefresh] - Optional hook invoked when {@link Events.refresh} re-scans `window` handlers.
  */
 
 /**

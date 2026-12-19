@@ -38,16 +38,16 @@ You can also include individual standalone module builds from `dist/` if you onl
 <script defer src="https://cdn.jsdelivr.net/gh/reboot0-de/se-tools@2/dist/DOM.min.js"></script>
 ```
 
-Available standalone modules: `Core.min.js`, `DOM.min.js`, `Utils.min.js`, `Queue.min.js`, `Events.min.js`, `twitch/Events.min.js`, and `twitch/ChatMessage.min.js`.
+Available standalone modules: `Core.min.js`, `DOM.min.js`, `Utils.min.js`, `Queue.min.js`, `Events.min.js`, `twitch/Events.min.js`, `twitch/ChatMessage.min.js`, and `ECH0/Events.min.js`.
 
-> **Plug-and-play events:** Importing or loading a platform provider such as `twitch/Events.min.js` (or any future provider) **automatically includes and initializes the StreamElements base events (`window.Events`) — and only once**. Even if you include `Events.min.js` together with one or more provider scripts in any order, they share the same single `window.Events` dispatcher without duplicate listeners.
+> **Plug-and-play events:** Importing or loading a platform provider such as `twitch/Events.min.js` or `ECH0/Events.min.js` (or any future provider) **automatically includes and initializes the StreamElements base events (`window.Events`) — and only once**. Even if you include `Events.min.js` together with one or more provider scripts in any order, they share the same single `window.Events` dispatcher without duplicate listeners.
 
 Make sure to set the `defer` attribute on the script tag or the script will not work properly.
 
 If you find any bugs or have general improvements, feel free to contribute or report those.
 
 ## Usage
-Just include the script, and you'll have access to all the functions and classes (`Core`, `DOM`, `Events`, `Queue`, `Utils`, `TwitchEvents`, and `TwitchChatMessage`).
+Just include the script, and you'll have access to all the functions and classes (`Core`, `DOM`, `Events`, `Queue`, `Utils`, `TwitchEvents`, `TwitchChatMessage`, and `ECH0Events`).
 
 The script will register itself on the `window` instance and auto-initialize its components.
 
